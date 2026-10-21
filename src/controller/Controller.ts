@@ -125,24 +125,45 @@ export class Controller
                     break;
             }
         });
-
-
     }
-    
+
+    // повертає серіалізовану модель у вигляді рядку JSON
+    getCurrentModelAsJson(): string {
+        return sceneToJson(this.space);
+    }
+
+
+    // оновлює модель з рядку JSON
+    setCurrentModelWithJson(jsonStr: string ) {
+        restoreSceneFromJson(jsonStr, this.space);
+        this.timeMode = TimeMode.Stop;
+        this.view.drawAll();
+    }
+
+
     addDataHandlers() 
     {
+        const sceneSelect = <HTMLSelectElement>document.getElementById("sceneSelect");
+        const sceneName = <HTMLInputElement>document.getElementById("sceneName");
+        const saveSceneButton = <HTMLButtonElement>document.getElementById("saveSceneButton");
+        const removeSceneButton = <HTMLButtonElement>document.getElementById("removeSceneButton");
+
         const areaEl = <HTMLTextAreaElement>document.getElementById("savedSceneText"); 
 
-        document.getElementById("saveSceneButton")!.addEventListener("click", () => {
+        saveSceneButton.addEventListener("click", () => {
             areaEl.value = sceneToJson(this.space);
         });
 
-        document.getElementById("loadSceneButton")!.addEventListener("click", () => {
-            restoreSceneFromJson(areaEl.value, this.space);
-            this.timeMode = TimeMode.Stop;
-            this.view.drawAll();
+        removeSceneButton.addEventListener("click", () => {
+            areaEl.value = "";
+        });
+
+        sceneSelect.addEventListener("click", () => {
+            this.setCurrentModelWithJson(areaEl.value);
+
         });
     }
+
 
     //#region Mouse Handlers
 
