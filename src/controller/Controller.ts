@@ -5,7 +5,7 @@ import { Link } from "../models/Link.js";
 import { Geometry as G, Point } from "../models/Geometry.js";
 import { Space, TimeMode, CreateMode } from "../models/Space.js";
 import { PrettyMode, TraceMode, View } from "../view/View.js";
-import { getSpaceParams, getBallParams, getSizeParams } from "./params.js";
+import { getBallParams, getInfoParams } from "./params.js";
 import { takeFocusOff, cursorPoint, sceneToJson, restoreSceneFromJson } from "./utils.js";
 
 export class Controller 
@@ -16,9 +16,9 @@ export class Controller
 
     private intervalId = 0;   // base field for timeMode property
 
-    private _mousePos = new Point(0, 0);
     private _createMode = CreateMode.Ball;
 
+    private _mousePos = new Point(0, 0);
 
     constructor(space: Space, view: View) {
         this.space = space;
@@ -34,27 +34,15 @@ export class Controller
 
     addEventHandlers() 
     {
-        // Size params changed 
-        document.getElementById("sizeParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
-        {
+        // Info params changed
+        document.getElementById("infoParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
+        {   
             if (e.key == "Enter") {
-                const size = getSizeParams();
-                if (size) {
-                    this.setModelSize(...size);
-                    takeFocusOff()
-                }
-            }                
-        }); 
-
-        // Space params changed
-        document.getElementById("spaceParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
-        {
-            if (e.key == "Enter") {
-                const ps = getSpaceParams();
-                if (ps) {
-                    [glo.K, glo.W, glo.Wk, glo.Vis, glo.g] = ps;                 
-                    takeFocusOff();
-                }
+                const ps = getInfoParams();
+                this.setModelSize(ps.h, ps.w);
+                ps.h = ps.w = undefined;
+                Object.assign(glo, ps);
+                takeFocusOff();
             }      
         });  
 
@@ -78,14 +66,16 @@ export class Controller
             let str = (e.target as HTMLSelectElement).value;
             const key = str as keyof typeof CreateMode;
             this.createMode = CreateMode[key];
-            
+
+            let si = document.getElementById("infoParams")!.style;
             let sb = document.getElementById("ballParams")!.style;
             let sl = document.getElementById("lineParams")!.style;
             let sk = document.getElementById("linkParams")!.style;
-            sb.display = sl.display = sk.display = 
+            
+            si.display = sb.display = sl.display = sk.display = "none";
 
-            document.getElementById("ballParams")!.style.display = "none";
             switch (this.createMode) {
+                case CreateMode.Info: si.display = "inline"; break;
                 case CreateMode.Ball: sb.display = "inline"; break;
                 case CreateMode.Line: sl.display = "inline"; break;
                 case CreateMode.Link: sk.display = "inline"; break;
@@ -225,13 +215,10 @@ export class Controller
                 let r = G.distance(p0!, p);
                 // create a new ball with params
                 if (r > 2) {
-                    let ps = getBallParams();
-                    if (ps) {
-                        let [st, m] = ps;
-                        let newBall = new Ball(p0!.x, p0!.y, r, "red", 0, 0, st === 1, m);
-                        this.space.addBall(newBall);
-                        this.space.selBall = newBall;
-                    }
+                    let ballParams = getBallParams();
+                    let newBall = new Ball(p0!.x, p0!.y, r, "red", 0, 0, ballParams.st === 1, ballParams.m);
+                    this.space.addBall(newBall);
+                    this.space.selBall = newBall;
                 }
             }
             this.view.drawAll();
@@ -361,7 +348,7 @@ export class Controller
 
     
 
-    setModelSize(w: number, h: number) {
+    setModelSize(h: number, w: number) {
         document.documentElement.style.setProperty('--canvas-width', w+'px');
         document.documentElement.style.setProperty('--canvas-height', h+'px');
         // document.getElementById("savedSceneText")!.style.width = (w - 125)+'px'; 

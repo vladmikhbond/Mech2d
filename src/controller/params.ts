@@ -1,108 +1,38 @@
-type N2 = [number, number];
-type N5 = [number, number, number, number, number];
+const infoParams = (document.getElementById("infoParams") as HTMLInputElement)!;
+const ballParams = (document.getElementById("ballParams") as HTMLInputElement)!;
+const linkParams = (document.getElementById("linkParams") as HTMLInputElement)!;
 
-export function getSizeParams(): N2 | null
+export function getInfoParams()
 {
-    const paramsElement = (document.getElementById("sizeParams") as HTMLInputElement)!;
-    let ps: N2;
     try {
-        ps = (new Function("", 
-            "let W, H;" + 
-            paramsElement.value + 
-            "; return [W, H]" 
+        return (new Function("", 
+            `return {${infoParams.value}};`
         ))();
     } catch {
-        return errMesage("Grammar error", paramsElement);
+        return errMesage("Grammar error", infoParams);
     }
-    // перевірки
-    if (ps[0] == undefined || ps[0] <= 0) 
-        return errMesage("W: W > 0", paramsElement);
-
-    if (ps[1] == undefined || ps[1] <= 0) 
-        return errMesage("H: H > 0", paramsElement);
-
-    paramsElement.style.backgroundColor = "";
-    return ps;
 }
 
-
-export function getSpaceParams(): N5 | null 
+export function getBallParams()
 {
-    const paramsElement = (document.getElementById("spaceParams") as HTMLInputElement)!;
-    let ps: N5;
     try {
-        ps = (new Function("", 
-            "let k, w, u, v, g ;" + 
-            paramsElement.value + 
-            "; return [k, w, u, v, g]" 
+        return (new Function("", 
+            `return {${ballParams.value}};`
         ))();
     } catch {
-        return errMesage("Grammar error", paramsElement);
+        return errMesage("Grammar error", ballParams);
     }
-    // validation
-    const [k, w, u, v, g] = ps;
-
-    if (k == undefined || k < 10 || k > 1000 )
-        return errMesage("k: 10 < k < 1000", paramsElement);
-
-    if (w == undefined || w < 0 || w > 1 ) 
-        return errMesage("w: 0 <= w < 1", paramsElement);
- 
-    if (u == undefined || u < 0 || u > 1 ) 
-        return errMesage("u: 0 <= u < 1", paramsElement);
- 
-    if (v == undefined || v < 0 || v > 1 ) 
-        return errMesage("v: 0 <= v < 1", paramsElement);
- 
-    if (g == undefined || g < -0.1 || g > 0.1 ) 
-        return errMesage("g: -0.1 < g < 0.1", paramsElement);
- 
-    paramsElement.style.backgroundColor = "";
-    return ps;
 }
 
-export function getBallParams(): [number, number|undefined] | null
+export function getLinkParams()
 {
-    const paramsElement = (document.getElementById("ballParams") as HTMLInputElement)!;
-    let ps: [number, number|undefined];
     try {
-        ps = (new Function("", 
-            "let st, m;" + 
-            paramsElement.value + 
-            "; return [st, m]" 
+        return (new Function("", 
+            `return {${linkParams.value}};`
         ))();
     } catch {
-        return errMesage("Grammar error", paramsElement);
-    }
-    // перевірки
-    if ( !(ps[0] === 0 || ps[0] === 1) ) 
-        return errMesage("st: st = 0 | 1", paramsElement);
-    
-    paramsElement.style.backgroundColor = "";
-    return ps;
-}
-
-export function getLinkParams(): [number] | null
-{
-    const defValue: [number] = [1];
-    const paramsElement = (document.getElementById("ballParams") as HTMLInputElement)!;
-    let ps: [number];
-    try {
-        ps = (new Function("", 
-            "let t;" + 
-            paramsElement.value + 
-            "; return [t]" 
-        ))();
-    } catch {
-        return errMesage("Grammar error", paramsElement);
-    }
-    // перевірки
-    if ( !(ps[0] === 0 || ps[0] === 1) ) 
-        return errMesage("t: t = 0 | 1", paramsElement);
-    
-    paramsElement.style.backgroundColor = "";
-    return ps;
-}
+        return errMesage("Grammar error", linkParams);
+    }}
 
 
 function errMesage(mes: string, el: HTMLInputElement) {

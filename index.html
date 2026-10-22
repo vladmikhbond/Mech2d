@@ -16,19 +16,17 @@
       </h1>
       <!------------------ top panel ---------------->
       <section>
-          <input id="sizeParams" type="text" value="W=1024; H=700">
-          <input id="spaceParams" type="text" value="k=100; w=0; u=0; v=0; g=0.005"  style="width: 350px;" >
-
           <select id="createMode" aria-label="Select" required>
               <option value="Info">Info</option>
               <option value="Ball" selected >Ball</option>
               <option value="Line">Line</option>
               <option value="Link">Link</option>
-          </select>     
+          </select>   
 
-          <input id="ballParams" type="text" value="st=0" style="display: inline;" >
+          <input id="infoParams" type="text" value="w: 1024, h: 700, K: 0.5, W: 0.5, Wk: 0.95, Vis: 0, g: 0.005" style="display: none;">
+          <input id="ballParams" type="text" value="st: 0, m: 1" style="display: inline;" >
           <input id="lineParams" type="text" value="" style="display: none;">
-          <input id="linkParams" type="text" value="t=0" style="display: none;">
+          <input id="linkParams" type="text" value="t: 0" style="display: none;">
 
           <button id="runButton" title="Run | Stop">Run</button>
           <button id="helpButton" title="Help" class="outline">Help</button>

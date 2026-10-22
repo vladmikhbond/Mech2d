@@ -2,12 +2,14 @@ import { glo } from "./globals.js";
 import { Space } from "./models/Space.js";  
 import { View } from "./view/View.js";
 import { Controller } from "./controller/Controller.js";
-import { getSizeParams, getSpaceParams } from "./controller/params.js";
+import { getInfoParams} from "./controller/params.js";
 
-// params from index.html              
-[glo.K, glo.W, glo.Wk, glo.Vis, glo.g] = getSpaceParams()!; 
+ 
+const ps = getInfoParams();
+const space = new Space(ps.h, ps.w);
 
-const space = new Space(...getSizeParams()!);
+ps.h = ps.w = undefined;
+Object.assign(glo, ps);
 
 const view = new View(space);
 new Controller(space, view);
