@@ -9,13 +9,15 @@
 </head>
 
 <body>
-    <div class="container">
-      <h1>
-          Mech2d 
-          <span id="info"> </span> 
-      </h1>
-      <!------------------ top panel ---------------->
-      <section>
+    <main class="container">
+      <h1>Mech2d</h1>
+
+      <section class="flex-section">
+        <span id="info"> </span>    
+      </section>
+
+      <!------------------ top panel 1 ---------------->
+      <section class="flex-section">
           <select id="createMode" aria-label="Select" required>
               <option value="Info">Info</option>
               <option value="Ball" selected >Ball</option>
@@ -28,17 +30,18 @@
           <input id="lineParams" type="text" value="" style="display: none;">
           <input id="linkParams" type="text" value="t: 0" style="display: none;">
 
-          <button id="runButton" title="Run | Stop">Run</button>
-          <button id="helpButton" title="Help" class="outline">Help</button>
+          <button id="runButton" class="command emoji-font" title="Play-Pause">🕓</button>
+          
       </section>
-      
-      <section> 
+      <!------------------ top panel 2 ---------------->      
+      <section class="flex-section"> 
           <label> Pretty
             <input id="prettyModeCb" type="checkbox" title="pretty mode"> 
           </label>
           <label> Trace
             <input id="traceModeCb" type="checkbox" title="trace mode"> 
-          </label>           
+          </label> 
+          <button id="helpButton" title="Help" class="command emoji-font">❓</button>          
       </section>
 
       <!-- ------------------canvases------------------  -->
@@ -48,16 +51,16 @@
       </div>
 
       <!-- ------------------bottom panel------------------  -->
-        <div class="bottom-panel">
-            <button id="saveSceneButton" class="scene-btn" title="Save script">✔</button>
-            <input id="sceneName" type="text" class="scene-name" title="Scene name" >
-            <select id="sceneSelect" class="scene-select" ></select>
-            <button id="removeSceneButton" class="scene-btn" title="Delete script">❌</button>
-        </div>
-        
-        <textarea id="savedSceneText" rows="1" class="scene-textarea"> </textarea>
+      <section class="flex-section">
+          <button id="saveSceneButton" class="scene-btn" title="Save script">✔</button>
+          <input id="sceneName" type="text" class="scene-name" title="Scene name" >
+          <select id="sceneSelect" class="scene-select" ></select>
+          <button id="removeSceneButton" class="scene-btn" title="Delete script">❌</button>
+      </section>
+      
+      <textarea id="savedSceneText" rows="1" class="scene-textarea"> </textarea>
  
-  </div>
+      </main>
   <img src="./assets/redBall.png" id="redBallImg" width="523" height="520" style="display: none;" />
   <img src="./assets/blueBall.png" id="blueBallImg" width="523" height="520" style="display: none;" />
   <img src="./assets/greenBall.png" id="greenBallImg" width="146" height="145" style="display: none;" />
