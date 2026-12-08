@@ -28,7 +28,7 @@ export class View
         ctx2.clearRect(0, 0, doc.canvas2.width, doc.canvas2.height);
     }
 
-    drawAll(lineWidth=0.5)
+    draw(lineWidth=0.5)
     {
         if (this.prettyMode)
             return this.drawPretty();

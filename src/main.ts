@@ -12,6 +12,7 @@ ps.h = ps.w = undefined;
 Object.assign(glo, ps);
 
 const view = new View(space);
-new Controller(space, view);
+export const controller = new Controller(space, view);
+export const KEY_PREFIX = "mech2d.";;
 
-view.drawAll();
+view.draw();

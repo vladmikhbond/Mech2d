@@ -88,7 +88,7 @@ export class Controller
             this.view.prettyMode = this.view.prettyMode === PrettyMode.Draft
                 ? PrettyMode.Beauty
                 : PrettyMode.Draft;
-            this.view.drawAll();
+            this.view.draw();
         });  
         
         // Trace mode: Yes-No toggle
@@ -111,7 +111,7 @@ export class Controller
                     break;
                 case 'Delete':
                     this.space.deleteSelected(this.createMode);
-                    this.view.drawAll();
+                    this.view.draw();
                     break;
             }
         });
@@ -122,12 +122,11 @@ export class Controller
         return sceneToJson(this.space);
     }
 
-
     // оновлює модель з рядку JSON
     setCurrentModelWithJson(jsonStr: string ) {
         restoreSceneFromJson(jsonStr, this.space);
         this.timeMode = TimeMode.Stop;
-        this.view.drawAll();
+        this.view.draw();
     }
 
 
@@ -138,21 +137,62 @@ export class Controller
         const saveSceneButton = <HTMLButtonElement>document.getElementById("saveSceneButton");
         const removeSceneButton = <HTMLButtonElement>document.getElementById("removeSceneButton");
 
-        const areaEl = <HTMLTextAreaElement>document.getElementById("savedSceneText"); 
+        function fillSavedSelect() {
+            const keys = Object.keys(localStorage);
+            keys.sort();
+            sceneSelect.innerHTML = "";
+            // Add options to savedSelect element. One option for every key.
+            keys.forEach((key) => {
+                const option = document.createElement("option");
+                option.value = key;
+                option.textContent = key;
+                sceneSelect.appendChild(option);
+            });
+        }
 
+        // Зберегти сцену в базі даних
+        //
         saveSceneButton.addEventListener("click", () => {
-            areaEl.value = sceneToJson(this.space);
+            if (!sceneName.value) 
+                return;
+            const script = this.getCurrentModelAsJson();          
+            localStorage.setItem(sceneName.value, script);
+            fillSavedSelect();
         });
-
+        
+        // Завантажити сцену з бази даних
+        // 
+        sceneSelect.addEventListener("click",   () => {
+            let key = sceneSelect.selectedOptions[0].value;
+            const val = localStorage.getItem(key);
+            if (val) {
+                this.setCurrentModelWithJson(val);
+            } else {
+                alert("No script");
+            }
+        });     
+ 
+        // Видалити сцену з бази даних
+        //
         removeSceneButton.addEventListener("click", () => {
-            areaEl.value = "";
+            let key = sceneName.value;
+            const val = localStorage.getItem(key);
+            if (val) {
+                localStorage.removeItem(key);
+                fillSavedSelect();
+                // Show the first scene
+                if (sceneSelect.options.length > 0) {
+                    sceneSelect.dispatchEvent(new Event("change"));
+                }
+            }
+
         });
 
-        sceneSelect.addEventListener("click", () => {
-            this.setCurrentModelWithJson(areaEl.value);
+        fillSavedSelect();
+        this.view.draw();
 
-        });
     }
+ 
 
 
     //#region Mouse Handlers
@@ -194,17 +234,17 @@ export class Controller
             if (ballVelo) {
                 ballVelo.vx = (p.x - ballVelo.x) / glo.Kvelo;
                 ballVelo.vy = (p.y - ballVelo.y) / glo.Kvelo;
-                this.view.drawAll();
+                this.view.draw();
                 return;
             }
             if (ball) {
                 ball.x = p.x + p0!.x;
                 ball.y = p.y + p0!.y;
-                this.view.drawAll();
+                this.view.draw();
                 return;
             }
             // creating a new ball
-            this.view.drawAll();
+            this.view.draw();
             this.view.drawGrayCircle(p0!, p);
         };
 
@@ -221,7 +261,7 @@ export class Controller
                     this.space.selBall = newBall;
                 }
             }
-            this.view.drawAll();
+            this.view.draw();
             isMousePressed = false;
         }
     }
@@ -243,7 +283,7 @@ export class Controller
             this._mousePos = p;
 
             if (p0) {
-                this.view.drawAll();
+                this.view.draw();
                 this.view.drawGrayLine(p0, p);
             }
 
@@ -260,7 +300,7 @@ export class Controller
                 this.space.selLine = l;
             }
             p0 = null;
-            this.view.drawAll();
+            this.view.draw();
         };
     }
 
@@ -278,7 +318,7 @@ export class Controller
                 const link = this.space.linkUnderPoint(p);
                 if (link) {
                     this.space.selLink = link;
-                    this.view.drawAll();
+                    this.view.draw();
                     return;
                 }
                 return;
@@ -293,7 +333,7 @@ export class Controller
             this.space.addLink(link);
             this.space.selLink = link;
             lastClickedBall = null;
-            this.view.drawAll();
+            this.view.draw();
         };
 
         doc.canvas.onmousemove = (e) => {
@@ -357,14 +397,14 @@ export class Controller
         doc.canvas.width = w;
         doc.canvas2.height = h;
         doc.canvas2.width = w;
-        this.view.drawAll();
+        this.view.draw();
     }
 
     step() { 
         glo.time++;
         this.space.balls.forEach( b => b.move() )
         this.space.collectDots();
-        this.view.drawAll();
+        this.view.draw();
         // time indicator
         if (glo.time % 10 === 0) {
             this.view.showTimeAndEnergy();
