@@ -60,6 +60,14 @@ export class Controller
             window.open("help.html", "_blank")?.focus();
         });
 
+        // Clear Space
+        document.getElementById("clearButton")!.addEventListener("click", () => 
+        {
+            this.space.clear();
+            this.view.draw();
+        });
+
+
         // Set Create Mode
         document.getElementById("createMode")!.addEventListener("change", (e: Event) =>
         {

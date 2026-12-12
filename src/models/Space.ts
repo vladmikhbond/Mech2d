@@ -32,6 +32,17 @@ export class Space {
         this.setSize(w, h);  
     }
 
+    clear() {
+        this.balls = [];
+        this.lines = [];
+        this.border = [];
+        this.links = [];
+
+        this.selBall = null;
+        this.selLine = null;
+        this.selLink = null;
+    }
+
     setSize(w: number, h: number) {
         this.width = w;
         this.height = h;
