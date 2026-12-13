@@ -50,8 +50,8 @@ export class Controller
         document.getElementById("runButton")!.addEventListener("click", () => 
         {
             this.timeMode = this.timeMode == TimeMode.Stop ? 
-            TimeMode.Play : 
-            TimeMode.Stop;
+                            TimeMode.Play : 
+                            TimeMode.Stop;
         });
 
         // Open help page
@@ -62,9 +62,12 @@ export class Controller
 
         // Clear Space
         document.getElementById("clearButton")!.addEventListener("click", () => 
-        {
-            this.space.clear();
+        {       
+            this.space.clear();   
+            this.timeMode = TimeMode.Stop;
+            glo.time = 0;
             this.view.draw();
+            this.view.showTimeAndEnergy();
         });
 
 
